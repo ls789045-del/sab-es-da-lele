@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pura Espuma | Sabões Artesanais</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="logo">🧼 Pura Espuma</h1>
+      <div class="header__actions">
+        <button id="btnAdmin" class="btn btn--ghost">Admin</button>
+        <button id="btnCart" class="btn btn--primary">
+          🛒 Carrinho (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="hero">
+    <div class="container">
+      <h2>Sabões artesanais feitos com carinho</h2>
+      <p>Ingredientes naturais, aromas incríveis e entrega para todo o Brasil.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- BARRA DO ADMIN (aparece só quando logado) -->
+    <div id="adminBar" class="admin-bar hidden">
+      <strong>Modo administrador</strong>
+      <div>
+        <button id="btnNewProduct" class="btn btn--primary">+ Novo produto</button>
+        <button id="btnOrders" class="btn btn--ghost">Ver pedidos</button>
+        <button id="btnLogout" class="btn btn--danger">Sair</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="🔍 Buscar sabão..." />
+    </div>
+
+    <!-- LISTA DE PRODUTOS -->
+    <div id="products" class="grid"></div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Pura Espuma — Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- ========== CARRINHO (gaveta lateral) ========== -->
+  <div id="cartOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Carrinho">
+    <div class="drawer__head">
+      <h3>Seu carrinho</h3>
+      <button class="icon-btn" data-close="cart" aria-label="Fechar">✕</button>
+    </div>
+    <div id="cartItems" class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button id="btnClear" class="btn btn--ghost btn--block">Esvaziar carrinho</button>
+      <button id="btnCheckout" class="btn btn--primary btn--block">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- ========== MODAL: CHECKOUT ========== -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h3>Finalizar compra</h3>
+        <button class="icon-btn" data-close="checkoutModal">✕</button>
+      </div>
+      <form id="checkoutForm" class="form">
+        <label>Nome completo
+          <input name="name" required maxlength="100" />
+        </label>
+        <label>Telefone / WhatsApp
+          <input name="phone" required maxlength="20" placeholder="(11) 99999-9999" />
+        </label>
+        <label>Endereço de entrega
+          <textarea name="address" required rows="3" maxlength="300"></textarea>
+        </label>
+        <div class="total-row"><span>Total do pedido</span><strong id="checkoutTotal"></strong></div>
+        <button type="submit" class="btn btn--primary btn--block">Confirmar pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: LOGIN ADMIN ========== -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h3>Login do administrador</h3>
+        <button class="icon-btn" data-close="loginModal">✕</button>
+      </div>
+      <form id="loginForm" class="form">
+        <label>E-mail
+          <input type="email" name="email" required />
+        </label>
+        <label>Senha
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: PRODUTO (criar/editar) ========== -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h3 id="productModalTitle">Novo produto</h3>
+        <button class="icon-btn" data-close="productModal">✕</button>
+      </div>
+      <form id="productForm" class="form">
+        <input type="hidden" name="id" />
+        <label>Nome
+          <input name="name" required maxlength="80" />
+        </label>
+        <label>Descrição
+          <textarea name="description" rows="3" maxlength="300"></textarea>
+        </label>
+        <label>Preço (R$)
+          <input name="price" type="number" step="0.01" min="0" required />
+        </label>
+        <label>URL da imagem (opcional)
+          <input name="image_url" type="url" placeholder="https://..." />
+        </label>
+        <button type="submit" class="btn btn--primary btn--block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: PEDIDOS (admin) ========== -->
+  <div id="ordersModal" class="modal hidden">
+    <div class="modal__box modal__box--wide">
+      <div class="modal__head">
+        <h3>Pedidos recebidos</h3>
+        <button class="icon-btn" data-close="ordersModal">✕</button>
+      </div>
+      <div id="ordersList" class="orders"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Supabase JS (versão fixa) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
