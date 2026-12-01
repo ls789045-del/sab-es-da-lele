@@ -1,0 +1,12 @@
+async function uploadImage(file) {
+  if (file.size > 2 * 1024 * 1024) throw new Error("A imagem deve ter até 2 MB.");
+  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${crypto.randomUUID()}.${ext}`;
+
+  const { error } = await db.storage
+    .from("produtos")
+    .upload(path, file, { contentType: file.type });
+  if (error) throw error;
+
+  return db.storage.from("produtos").getPublicUrl(path).data.publicUrl;
+}
